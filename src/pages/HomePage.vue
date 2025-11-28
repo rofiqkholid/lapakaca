@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
     <!-- Navigation Bar -->
-    <Header />
+    <AppHeader />
 
     <!-- Hero Section -->
     <section
@@ -122,7 +122,7 @@ import { db } from '../firebase/firebase'
 import { collection, getDocs } from 'firebase/firestore'
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import Header from '../components/Header.vue'
+import AppHeader from '../components/AppHeader.vue'
 
 const router = useRouter()
 const products = ref([])

@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
     <!-- Navigation Bar -->
-    <Header />
+    <AppHeader />
 
     <!-- Main Content -->
     <section class="py-8 px-6">
@@ -303,7 +303,7 @@ import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { getAuth, onAuthStateChanged } from 'firebase/auth'
-import Header from '../components/Header.vue'
+import AppHeader from '../components/AppHeader.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()

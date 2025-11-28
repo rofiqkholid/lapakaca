@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
     <!-- Navigation Bar -->
-    <Header />
+    <AppHeader />
 
     <!-- Cart Content -->
     <section class="py-8 px-6">
@@ -184,7 +184,7 @@
 
 <script setup>
 import { useCartStore } from '../stores/cart'
-import Header from '../components/Header.vue'
+import AppHeader from '../components/AppHeader.vue'
 
 const cart = useCartStore()
 

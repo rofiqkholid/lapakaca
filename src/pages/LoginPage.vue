@@ -3,7 +3,7 @@
     class="relative flex justify-center items-center min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 dark:from-slate-950 dark:via-blue-950 dark:to-blue-900"
   >
     <!-- Login Card -->
-    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-md mx-4 p-8">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-2xl mx-4 p-8">
       <!-- Logo Section -->
       <div class="text-center mb-6">
         <div
@@ -31,32 +31,35 @@
 
       <!-- Login Form -->
       <form @submit.prevent="handleLogin" class="space-y-4">
-        <!-- Email Field -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
-            >Email</label
-          >
-          <input
-            type="email"
-            v-model="email"
-            placeholder="nama@email.com"
-            required
-            class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm transition-all focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800"
-          />
-        </div>
+        <!-- Two Column Grid for Email and Password (Desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Email Field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+              >Email</label
+            >
+            <input
+              type="email"
+              v-model="email"
+              placeholder="nama@email.com"
+              required
+              class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm transition-all focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800"
+            />
+          </div>
 
-        <!-- Password Field -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
-            >Password</label
-          >
-          <input
-            type="password"
-            v-model="password"
-            placeholder="Masukkan password"
-            required
-            class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm transition-all focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800"
-          />
+          <!-- Password Field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+              >Password</label
+            >
+            <input
+              type="password"
+              v-model="password"
+              placeholder="Masukkan password"
+              required
+              class="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm transition-all focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800"
+            />
+          </div>
         </div>
 
         <!-- Error Message -->
@@ -225,7 +228,15 @@ const handleLogin = async () => {
 
     if (docSnap.exists()) {
       const userData = docSnap.data()
-      router.push('/')
+
+      // Check user role and redirect accordingly
+      if (userData.role === 1) {
+        // Admin user - redirect to admin dashboard
+        router.push('/admin/dashboard')
+      } else {
+        // Regular user - redirect to homepage
+        router.push('/')
+      }
     } else {
       errorMessage.value = 'Data profil tidak ditemukan di database.'
     }
@@ -279,7 +290,13 @@ const handleGoogleLogin = async () => {
       })
     }
 
-    router.push('/')
+    // Check user role and redirect
+    const userData = (await getDoc(docRef)).data()
+    if (userData.role === 1) {
+      router.push('/admin/dashboard')
+    } else {
+      router.push('/')
+    }
   } catch (error) {
     console.error(error)
     if (error.code === 'auth/popup-closed-by-user') {
